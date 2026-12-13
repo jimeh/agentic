@@ -166,10 +166,10 @@ can fall back to a weaker default.
   replaces that transport's prompting guidance; the transport skill still owns
   invocation, artifacts, and failure handling.
 
-A review that needs computer use runs on Codex with `gpt-6.2-sol`, whatever the
-parent's engine, because Codex drives the app in the background while the user
-keeps their pointer and keyboard. Claude's computer use takes over both, so a
-Claude reviewer never uses it. Inside T3 Code, start a Codex child task in
+A review that needs computer use runs on Codex with `gpt-6.3-astra`, whatever
+the parent's engine, because Codex drives the app in the background while the
+user keeps their pointer and keyboard. Claude's computer use takes over both, so
+a Claude reviewer never uses it. Inside T3 Code, start a Codex child task in
 `full-access` through `t3-delegation`; elsewhere, use `codex-computer-use`. The
 desktop reference describes the driver. A review whose other checks suit the
 parent's model can split: scripted checks there, real-OS checks with Codex.
