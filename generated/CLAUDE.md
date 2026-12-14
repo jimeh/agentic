@@ -138,6 +138,13 @@ further native or CLI model delegation in each worker prompt unless the parent
 has authorized that structure. These are instruction boundaries, not a claim
 that every host mechanically blocks nested workers.
 
+When you start another top-level thread, or send one new work, and need its
+result, give it your thread id and ask for one report back when the work
+finishes or blocks: the outcome, links, and anything your thread must act on. It
+asks the user questions in its own thread and sends no start, progress, or
+acknowledgement messages. Wait for that report instead of reading the thread to
+check on it.
+
 ## Testing
 
 Automated tests are not required merely because a file changed. Choose them in

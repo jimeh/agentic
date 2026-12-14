@@ -19,8 +19,11 @@ requested broader stewardship.
 A broader invocation authorizes relevant code fixes, proportionate validation,
 commits, normal pushes to the PR branch, human-facing comments and replies,
 thread resolution, and draft-to-ready transition needed to reach the requested
-condition. It does not authorize force-pushing, dismissing human reviews,
-merging, deploying, or releasing.
+condition. When that condition needs the current base, such as for a conflict or
+a branch rule requiring it, it also authorizes a `rebase` with a force-push with
+lease on a branch this thread exclusively manages, as that skill defines. It
+does not authorize other force-pushes, dismissing human reviews, merging,
+deploying, or releasing.
 
 ## Establish the Target
 

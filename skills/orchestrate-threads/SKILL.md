@@ -76,10 +76,10 @@ workaround into each brief. End with this contract:
 > by hand. Then end the turn.
 >
 > To catch up with the base, rebase onto it as the `rebase` skill describes and
-> force-push with lease to this pull request's branch. The user grants that
-> force-push for this branch only. When the rebase had conflicts or the base
-> changed files this pull request touches, have the affected review check the
-> result; otherwise CI and `git range-diff` are enough.
+> force-push with lease to this pull request's branch, which you manage
+> exclusively. When the rebase had conflicts or the base changed files this pull
+> request touches, have the affected review check the result; otherwise CI and
+> `git range-diff` are enough.
 >
 > Ask the user in your own thread, not the coordinator, for a question or a
 > decision you cannot make within this brief, mockup picks included: a short

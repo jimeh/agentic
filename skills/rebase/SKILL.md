@@ -18,9 +18,18 @@ through a semantic conflict whose intended behavior is unsupported by repository
 evidence or the user's stated goal.
 
 Recreating commits is intrinsic to a rebase. Never push unless the user asks to
-publish the result. Publishing does not by itself authorize rewriting a remote
+publish the result or the rebase maintains a pull request branch this thread
+exclusively manages. Publishing does not by itself authorize rewriting a remote
 branch; require explicit force-push authority and use `--force-with-lease`,
 never `--force`.
+
+Exclusive management is that authority for its pull request branch. A thread
+exclusively manages a branch when it, or the workflow or coordinator that
+assigned it the pull request, created the branch for that pull request, or the
+user handed the branch to it; when the remote head is one this thread pushed or
+recorded, so no one else has added commits; and when no other open branch builds
+on it. A pull request taken over from another author qualifies only when the
+user says so.
 
 ## 1. Detect the current Git operation
 
