@@ -81,7 +81,8 @@ contract directly in its prompt. Include:
   supplied validation evidence;
 - that the listed risks are the author's and not exhaustive, so the reviewer
   derives its own from the diff, always including what each new query, loop, or
-  remote call's cost grows with at production data volumes;
+  remote call's cost grows with at production data volumes, and which invariants
+  concurrent writers could break;
 - the inspection-first execution policy and permission to run only focused
   reproducers for concrete suspected defects;
 - the required finding fields: severity, file and line, triggering conditions,
@@ -103,14 +104,24 @@ not expand into an unrelated repository audit.
 
 Look for requirement mismatches, correctness defects, edge cases, security and
 authorization failures, unintended behavior, compatibility regressions,
-performance at production scale, and maintainability problems with a concrete
-future failure mode.
+performance at production scale, integrity under concurrent writers, and
+maintainability problems with a concrete future failure mode.
 
 For each new or changed query, loop, or remote call on a request or job path,
 name what its cost grows with. When it grows with total table size, other
 tenants' data, or history rather than the caller's own scope, that is a defect,
 even when every test passes on a small database. Use the
 [performance reference](references/performance.md) for common traps, evidence,
+and how to report these findings.
+
+For state that concurrent requests, jobs, or processes can change, name each
+invariant the change relies on and what enforces it on every write path,
+including writes that bypass the method the change added. When two transactions
+can both pass a check, take locks in different orders, or lock a range under one
+another, that is a defect even when every test passes with one connection. A
+concurrency finding names a concrete interleaving; without one, it belongs with
+plausible but unverified concerns. Use the
+[concurrency reference](references/concurrency.md) for common traps, evidence,
 and how to report these findings.
 
 Assess validation separately from implementation correctness. Decide whether the
@@ -126,6 +137,8 @@ Run focused reproducers only to investigate a concrete suspected defect or
 material evidence gap, and report the command and result. For a suspected
 scaling defect, a focused reproducer can read the query plan over synthetic data
 seeded in scratch tables or a rolled-back transaction in a disposable database.
+For a suspected race or deadlock, it can drive two real connections through the
+interleaving in a disposable database.
 
 ## Accept Findings from Evidence
 

@@ -58,7 +58,12 @@ Cover:
   [performance reference](../review-code/references/performance.md) lists common
   traps. Omit this item for a change that does neither.
 - **Failure paths and risks:** important errors, edge cases, races, and
-  migrations, and how each is handled.
+  migrations, and how each is handled. For state that concurrent requests or
+  jobs can change, name each invariant they must keep and what enforces it on
+  every write path, such as a unique index, a row lock, or an atomic update, and
+  the lock order when a transaction takes more than one lock. The
+  [concurrency reference](../review-code/references/concurrency.md) lists common
+  traps.
 - **Non-goals:** what this change deliberately leaves out.
 - **Verification:** map each material success, failure, boundary, regression,
   scale, and supported-platform concern to a planned test or other evidence, or

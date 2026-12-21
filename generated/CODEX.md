@@ -54,6 +54,10 @@ problems into simple and understandable concepts and solutions.
   or remote call on a request or job path, know what its cost grows with. It
   should grow with the work the caller asked for, such as its page or its own
   tenant's rows, not with total table size, other tenants' data, or history.
+- For state that concurrent requests, jobs, or processes can change, name the
+  invariant each write keeps and what enforces it on every write path: a unique
+  index or other constraint, a row lock, an atomic update, or a single writer. A
+  check-then-act in application code without one of these is a race.
 - Build user interfaces accessible from the start: native or properly labelled
   controls with accessible names, roles, and states; full keyboard use with
   visible focus; and enough contrast. Follow the platform's conventions, and
