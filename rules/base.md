@@ -50,6 +50,10 @@ problems into simple and understandable concepts and solutions.
   refactor unrelated code.
 - Read the relevant code before editing. Build context from the actual codebase,
   not assumptions.
+- Design for production data volumes, not test fixtures. For each query, loop,
+  or remote call on a request or job path, know what its cost grows with. It
+  should grow with the work the caller asked for, such as its page or its own
+  tenant's rows, not with total table size, other tenants' data, or history.
 - Build user interfaces accessible from the start: native or properly labelled
   controls with accessible names, roles, and states; full keyboard use with
   visible focus; and enough contrast. Follow the platform's conventions, and
@@ -202,6 +206,10 @@ build scaffolding when the change's risk justifies it.
 - If checks cannot run, state exactly why and what risk remains.
 - Ground conclusions in real diffs, logs, tests, screenshots, or runtime
   evidence, not inference.
+- When a change adds or reshapes queries or loops over data that grows, check
+  the query plan or cost at a realistic volume. An empty test database proves
+  nothing here: seed synthetic rows in a disposable database, read the plan, and
+  bypass application caches when timing.
 - When asked for a review, lead with concrete findings ordered by severity.
   Include file/line references, then note assumptions, test gaps, or residual
   risk. If there are no findings, say so directly.

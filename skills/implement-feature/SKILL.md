@@ -181,9 +181,12 @@ Report:
 
 For a user-facing change, the verification includes checking the change in the
 running app at the sizes and themes the contract names, whoever implements it.
-For a web UI change, include the guideline rules the contract settled, with the
-markup and CSS rules from the same fetch. Let the worker read the repository; do
-not paste diffs or project instructions.
+For a change to queries or loops over data that grows, the verification includes
+the scale evidence the contract names, such as a query plan over seeded data;
+the [performance reference](../review-code/references/performance.md) covers how
+to gather it. For a web UI change, include the guideline rules the contract
+settled, with the markup and CSS rules from the same fetch. Let the worker read
+the repository; do not paste diffs or project instructions.
 
 ## Inspect the Result
 

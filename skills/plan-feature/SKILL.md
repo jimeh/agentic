@@ -50,12 +50,19 @@ Cover:
   it, or say why none fits.
 - **Observable success:** what a user or caller can see or measure when it
   works.
+- **Data and scale:** for a change that reads or writes stored data or runs per
+  request, per job, or per item of a growing collection: expected volumes and
+  growth, what each new query or loop's cost grows with, the scoping and indexes
+  it relies on, and the evidence that will show it, such as a query plan over
+  seeded data. The
+  [performance reference](../review-code/references/performance.md) lists common
+  traps. Omit this item for a change that does neither.
 - **Failure paths and risks:** important errors, edge cases, races, and
   migrations, and how each is handled.
 - **Non-goals:** what this change deliberately leaves out.
 - **Verification:** map each material success, failure, boundary, regression,
-  and supported-platform concern to a planned test or other evidence, or record
-  it as a non-goal. Apply the global testing rules.
+  scale, and supported-platform concern to a planned test or other evidence, or
+  record it as a non-goal. Apply the global testing rules.
 - **Open questions:** anything that still needs a decision, with a
   recommendation.
 
@@ -103,8 +110,9 @@ Use the other engine unless the user names one: `codex-analysis` from a Claude
 host, `claude-analysis` from a Codex host. Brief the reviewer with the request,
 the base revision, the repository instructions, and the draft as a file or in
 the brief, but not the planning conversation. Ask for wrong assumptions about
-the code, missing scope, unhandled failure paths, and verification gaps, each
-with evidence, and tell it not to delegate further.
+the code, missing scope, unhandled failure paths, costs that grow with the wrong
+data, and verification gaps, each with evidence, and tell it not to delegate
+further.
 
 When the other engine is unavailable, use a fresh same-engine worker as
 `implement-feature` describes and say the review was not cross-engine. When

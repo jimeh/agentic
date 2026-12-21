@@ -68,6 +68,10 @@ when needed. Build a compact brief containing:
 State assumptions when requirements are incomplete. Do not derive a broader
 contract from the implementation alone.
 
+Label the brief's invariants and risks as the author's starting points, not a
+complete list. A reviewer given only the author's risks inherits the author's
+blind spots, and two reviewers given the same brief inherit them together.
+
 ## Brief an External Reviewer
 
 When a provider launches a reviewer that cannot load this skill, put the review
@@ -75,6 +79,9 @@ contract directly in its prompt. Include:
 
 - the repository, exact target, scope, requirements, material invariants, and
   supplied validation evidence;
+- that the listed risks are the author's and not exhaustive, so the reviewer
+  derives its own from the diff, always including what each new query, loop, or
+  remote call's cost grows with at production data volumes;
 - the inspection-first execution policy and permission to run only focused
   reproducers for concrete suspected defects;
 - the required finding fields: severity, file and line, triggering conditions,
@@ -95,8 +102,16 @@ tests, and configuration. Follow risk into unchanged code when needed, but do
 not expand into an unrelated repository audit.
 
 Look for requirement mismatches, correctness defects, edge cases, security and
-authorization failures, unintended behavior, compatibility regressions, and
-maintainability problems with a concrete future failure mode.
+authorization failures, unintended behavior, compatibility regressions,
+performance at production scale, and maintainability problems with a concrete
+future failure mode.
+
+For each new or changed query, loop, or remote call on a request or job path,
+name what its cost grows with. When it grows with total table size, other
+tenants' data, or history rather than the caller's own scope, that is a defect,
+even when every test passes on a small database. Use the
+[performance reference](references/performance.md) for common traps, evidence,
+and how to report these findings.
 
 Assess validation separately from implementation correctness. Decide whether the
 supplied evidence is proportionate to the change's risk and whether material
@@ -108,7 +123,9 @@ broken implementation.
 Use an inspection-first execution policy. Do not repeat broad suites, builds,
 lint, or CI-equivalent checks already covered by valid revision-bound evidence.
 Run focused reproducers only to investigate a concrete suspected defect or
-material evidence gap, and report the command and result.
+material evidence gap, and report the command and result. For a suspected
+scaling defect, a focused reproducer can read the query plan over synthetic data
+seeded in scratch tables or a rolled-back transaction in a disposable database.
 
 ## Accept Findings from Evidence
 
