@@ -50,13 +50,13 @@ topology, ownership, inspection, and integration for implementation work.
 
 ## Model Routing
 
-- Opus 5.5 at high effort is the default for delegated Claude work:
+- Opus 5.6 at high effort is the default for delegated Claude work:
   investigation, implementation, verification, review, and synthesis.
 - Use Fable 5.1 at high effort only when the user names Fable for the work at
   hand. Never select it on your own judgment of difficulty or stakes, and no
   skill or workflow selects it for you. The request covers the work the user
   named it for, not other delegations in the session.
-- Delegate only to Opus 5.5 or Fable 5.1, and pass `model` explicitly. An
+- Delegate only to Opus 5.6 or Fable 5.1, and pass `model` explicitly. An
   omitted model falls back to a default that may be neither.
 - Do not infer a context-window preference. Let Claude Code and the active
   provider choose their normal context behavior.

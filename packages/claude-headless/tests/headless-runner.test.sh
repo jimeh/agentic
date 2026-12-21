@@ -39,7 +39,7 @@ if [[ "${FAKE_MODE:-success}" == "result-error" ]]; then
   exit 0
 fi
 
-model="claude-opus-5-5"
+model="claude-opus-5-6"
 for ((i = 1; i <= $#; i++)); do
   if [[ "${!i}" == "--model" ]]; then
     next=$((i + 1))
@@ -79,7 +79,7 @@ file_mode() {
 run_headless default
 
 grep -Fx -- '--model' "$capture_dir/default.args" >/dev/null
-grep -Fx -- 'claude-opus-5-5' "$capture_dir/default.args" >/dev/null
+grep -Fx -- 'claude-opus-5-6' "$capture_dir/default.args" >/dev/null
 grep -Fx -- '--effort' "$capture_dir/default.args" >/dev/null
 grep -Fx -- 'high' "$capture_dir/default.args" >/dev/null
 grep -Fx -- '--setting-sources' "$capture_dir/default.args" >/dev/null
@@ -167,7 +167,7 @@ grep -Fx -- 'Skill(test-plugin:codex-plugin-probe)' \
 run_headless opus --model opus --setting-sources user,project \
   --permission-mode auto --session-id 11111111-1111-4111-8111-111111111111
 
-grep -Fx -- 'claude-opus-5-5' "$capture_dir/opus.args" >/dev/null
+grep -Fx -- 'claude-opus-5-6' "$capture_dir/opus.args" >/dev/null
 grep -Fx -- 'high' "$capture_dir/opus.args" >/dev/null
 grep -Fx -- 'user,project' "$capture_dir/opus.args" >/dev/null
 grep -Fx -- 'auto' "$capture_dir/opus.args" >/dev/null
@@ -294,7 +294,7 @@ PATH="$fake_bin:$PATH" \
   FAKE_RUN_ID="opus-wrapper" \
   OPUS_API_KEY="test" \
   "$repo_root/bin/opus" < /dev/null >/dev/null 2>/dev/null
-grep -Fx -- 'claude-opus-5-5' "$capture_dir/opus-wrapper.args" >/dev/null
+grep -Fx -- 'claude-opus-5-6' "$capture_dir/opus-wrapper.args" >/dev/null
 grep -Fx -- 'high' "$capture_dir/opus-wrapper.args" >/dev/null
 if grep -F '[1m]' "$capture_dir/opus-wrapper.args" >/dev/null; then
   echo "opus wrapper forced 1M context" >&2
