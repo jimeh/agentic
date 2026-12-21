@@ -57,7 +57,10 @@ problems into simple and understandable concepts and solutions.
 - For state that concurrent requests, jobs, or processes can change, name the
   invariant each write keeps and what enforces it on every write path: a unique
   index or other constraint, a row lock, an atomic update, or a single writer. A
-  check-then-act in application code without one of these is a race.
+  check-then-act in application code without one of these is a race. For each
+  lock or locking read, also know what it blocks beyond the rows it targets,
+  such as index gaps, ranges, or parent rows, so writers on different rows
+  cannot wait on each other.
 - Build user interfaces accessible from the start: native or properly labelled
   controls with accessible names, roles, and states; full keyboard use with
   visible focus; and enough contrast. Follow the platform's conventions, and

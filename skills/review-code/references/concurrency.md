@@ -24,6 +24,16 @@ held by one method is broken by an ORM association, a bulk update, an admin
 tool, a console script, or a background job that writes the same rows another
 way. Either the store enforces the rule, or the other paths are closed off.
 
+## The Lock-Scope Question
+
+A deadlock or a long lock wait breaks no invariant, so the invariant question
+alone misses it. For each lock or locking read, name what it blocks beyond the
+rows it targets: the index gaps and ranges a locking read covers, the
+foreign-key parent an insert locks, and any table or advisory lock. Then check
+two writers on different rows, not only two on the same row. Two transactions
+that each lock their own empty range can still share a gap, and each insert then
+waits on the other's gap lock.
+
 ## Common Traps
 
 - Check-then-act: read, decide, then write, without a lock or constraint.

@@ -81,8 +81,9 @@ contract directly in its prompt. Include:
   supplied validation evidence;
 - that the listed risks are the author's and not exhaustive, so the reviewer
   derives its own from the diff, always including what each new query, loop, or
-  remote call's cost grows with at production data volumes, and which invariants
-  concurrent writers could break;
+  remote call's cost grows with at production data volumes, which invariants
+  concurrent writers could break, and what each lock or locking read blocks
+  beyond the rows it targets, including writers on other rows;
 - the inspection-first execution policy and permission to run only focused
   reproducers for concrete suspected defects;
 - the required finding fields: severity, file and line, triggering conditions,
@@ -116,11 +117,15 @@ and how to report these findings.
 
 For state that concurrent requests, jobs, or processes can change, name each
 invariant the change relies on and what enforces it on every write path,
-including writes that bypass the method the change added. When two transactions
-can both pass a check, take locks in different orders, or lock a range under one
-another, that is a defect even when every test passes with one connection. A
-concurrency finding names a concrete interleaving; without one, it belongs with
-plausible but unverified concerns. Use the
+including writes that bypass the method the change added. For each lock or
+locking read, also name what it blocks beyond the rows it targets, such as index
+gaps, ranges, or foreign-key parents, and check two writers on different rows,
+not only two on the same row. A deadlock breaks no invariant, so asking only
+about invariants misses it. When two transactions can both pass a check, take
+locks in different orders, or both lock the same gap and then insert into it,
+that is a defect even when every test passes with one connection. A concurrency
+finding names a concrete interleaving; without one, it belongs with plausible
+but unverified concerns. Use the
 [concurrency reference](references/concurrency.md) for common traps, evidence,
 and how to report these findings.
 

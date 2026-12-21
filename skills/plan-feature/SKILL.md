@@ -61,7 +61,8 @@ Cover:
   migrations, and how each is handled. For state that concurrent requests or
   jobs can change, name each invariant they must keep and what enforces it on
   every write path, such as a unique index, a row lock, or an atomic update, and
-  the lock order when a transaction takes more than one lock. The
+  the lock order when a transaction takes more than one lock. For each lock or
+  locking read, say what it blocks beyond the rows it targets. The
   [concurrency reference](../review-code/references/concurrency.md) lists common
   traps.
 - **Non-goals:** what this change deliberately leaves out.
