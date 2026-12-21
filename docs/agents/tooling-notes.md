@@ -58,6 +58,14 @@ intake. They record tool-specific behavior that source inspection may miss.
   ignored. On failure Codex emits `error` then `turn.failed` and never writes
   the `-o` file. `item.completed` events carry full command output, so keep them
   out of any condensed log.
+- Codex `ultra` effort is an orchestration mode, not a level above `max`. Codex
+  0.179.0 sends the model's `multi_agent_reasoning_effort` instead, which is
+  `xhigh` for `gpt-6.3-astra`, and adds a proactive-delegation instruction.
+  `codex debug models` and `codex debug prompt-input` show both.
+  `features.multi_agent=false` does not remove that instruction;
+  `agents.enabled=false` does. An `ultra` parent that called `spawn_agent` with
+  `reasoning_effort: "high"` and `fork_turns: "none"` got a child that its
+  session file recorded at `high`.
 - T3 Code child tasks (`delegate_task`, server 0.0.46-nightly.20261005). Unless
   a line says otherwise, the parent was a Claude thread in `full-access` on
   Linux. A child starts in the parent thread's checkout and branch, receives no

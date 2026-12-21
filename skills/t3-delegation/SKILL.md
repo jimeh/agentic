@@ -51,7 +51,8 @@ Call `delegate_task` with:
 - `target.providerInstanceId` and `target.model` from the catalog;
 - `target.options` setting the effort explicitly, using the option ids in that
   model's catalog entry, because they differ by provider;
-- `role` matching the work: `review`, `research`, `implementation`, or `test`;
+- `role` matching the work: `review`, `research`, `design`, `implementation`, or
+  `test`;
 - a distinct `clientRequestId`, reused only to retry the same round; and
 - `task` holding the complete prompt.
 
@@ -64,7 +65,8 @@ never leave the effort unset.
   configuration (`${CODEX_HOME:-$HOME/.codex}/config.toml`), which is what
   `codex-headless` runs with. Use high effort when the configuration sets none.
 
-Explicit user model or effort instructions win.
+Explicit user model or effort instructions win, then a model or effort the
+calling skill pins, such as the `plan-feature` planner.
 
 The child starts from the task prompt and the project's instructions, without
 parent history. Write the calling skill's prompt contract into `task` in full,

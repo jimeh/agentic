@@ -17,6 +17,9 @@ assumptions about it.
 Planning is read-only. Write the plan to a file only when the user, the host's
 plan step, or the owning workflow asks for one.
 
+If you were started as the planner, follow your brief: only the contract format
+sections it names apply to you.
+
 ## Gather the Inputs
 
 Resolve the requested outcome, the base revision, the repository's instructions,
@@ -36,6 +39,18 @@ When the shape itself is in question, such as module boundaries or competing
 designs, use `architect` first. It recommends a shape; the user chooses unless
 they delegated the choice. When the request also asks for a plan, plan on the
 recommended shape and make the choice the first open question.
+
+## Choose Who Drafts
+
+A dedicated planner drafts the contract: `gpt-6.3-astra` at `ultra` effort, from
+any host. The parent keeps everything else on the thread's own model: gathering
+the inputs, checking the draft, and settling it with the user. Read
+[the planner reference](references/planner.md) before gathering broad evidence
+or starting the planner.
+
+Draft in the parent instead when the change is small and contained with no
+material design choice, when only gaps in a reused plan need filling, or when
+the user asks for that.
 
 ## Write the Contract
 
@@ -112,15 +127,16 @@ usual and a second reader would likely catch a gap before implementation starts.
 Otherwise skip the review. For a reused plan, review the updated parts. One
 review covers the whole planning step, including an `architect` pass.
 
-Use the other engine unless the user names one: `codex-analysis` from a Claude
-host, `claude-analysis` from a Codex host. Brief the reviewer with the request,
-the base revision, the repository instructions, and the draft as a file or in
-the brief, but not the planning conversation. Ask for wrong assumptions about
-the code, missing scope, unhandled failure paths, costs that grow with the wrong
+Use the engine that did not draft the plan, unless the user names one:
+`claude-analysis` for a draft from the planner or a Codex host, `codex-analysis`
+for a draft a Claude host wrote itself. Brief the reviewer with the request, the
+base revision, the repository instructions, and the draft as a file or in the
+brief, but not the planning conversation. Ask for wrong assumptions about the
+code, missing scope, unhandled failure paths, costs that grow with the wrong
 data, and verification gaps, each with evidence, and tell it not to delegate
 further.
 
-When the other engine is unavailable, use a fresh same-engine worker as
+When that engine is unavailable, use a fresh same-engine worker as
 `implement-feature` describes and say the review was not cross-engine. When
 delegation is unavailable or the user declines it, say the plan was not
 reviewed. Check each finding against the code before revising the plan, and

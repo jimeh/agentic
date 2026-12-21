@@ -86,6 +86,10 @@ rest on the prompt there.
 `babysit-pr` waits through the host's pull request watcher where one exists, as
 in T3 Code, and uses `agent-pr-monitor` elsewhere and for goal probes.
 
+`plan-feature` hands the drafting step to a Codex planner on a pinned model and
+effort, which `skills/plan-feature/references/planner.md` owns. Research stays
+on the thread's model or on `high` effort agents.
+
 `orchestrate-threads` is a T3 Code-only coordinator that launches one top-level
 worker thread per pull request and owns merge order. Correction batches share
 `skills/implement-feature/references/corrections.md`.
