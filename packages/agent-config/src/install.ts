@@ -437,31 +437,49 @@ function skillInScope(name: string, config: SkillSymlinkConfig): boolean {
   return true;
 }
 
-function discoverSkillSymlinks(config: SkillSymlinkConfig): SymlinkEntry[] {
+function skillNamesInScope(config: SkillSymlinkConfig): string[] {
   const absoluteRoot = join(rootDir, config.sourceRoot);
   if (!existsSync(absoluteRoot)) {
     return [];
   }
 
-  return readdirSync(absoluteRoot, { withFileTypes: true }).flatMap((entry) => {
-    if (!entry.isDirectory()) {
-      return [];
-    }
+  return readdirSync(absoluteRoot, { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        existsSync(join(absoluteRoot, entry.name, "SKILL.md")) &&
+        skillInScope(entry.name, config),
+    )
+    .map((entry) => entry.name);
+}
 
-    const skillPath = join(absoluteRoot, entry.name, "SKILL.md");
-    if (!existsSync(skillPath)) {
-      return [];
-    }
+function discoverSkillSymlinks(config: SkillSymlinkConfig): SymlinkEntry[] {
+  return skillNamesInScope(config).flatMap((name) =>
+    config.targetRoots.map((targetRoot) => ({
+      source: `${config.sourceRoot}/${name}`,
+      target: homePath(`${targetRoot}/${name}`),
+    })),
+  );
+}
 
-    if (!skillInScope(entry.name, config)) {
-      return [];
+/**
+ * Map each installed skill's repo-relative source directory, such as
+ * `skills/review-code`, to the configured target roots it is linked into.
+ */
+export function skillTargetRoots(root: string): Map<string, Set<string>> {
+  rootDir = resolve(root);
+  const targets = new Map<string, Set<string>>();
+  for (const config of readConfig().skillSymlinks) {
+    for (const name of skillNamesInScope(config)) {
+      const source = `${config.sourceRoot}/${name}`;
+      const roots = targets.get(source) ?? new Set<string>();
+      for (const targetRoot of config.targetRoots) {
+        roots.add(targetRoot);
+      }
+      targets.set(source, roots);
     }
-
-    return config.targetRoots.map((targetRoot) => ({
-      source: `${config.sourceRoot}/${entry.name}`,
-      target: homePath(`${targetRoot}/${entry.name}`),
-    }));
-  });
+  }
+  return targets;
 }
 
 function existsOrSymlink(path: string): boolean {

@@ -159,3 +159,80 @@ test("reports malformed agents/openai.yaml on an explicitOnly skill", () => {
 
   expect(harnessErrors(root).join("\n")).toContain("invalid YAML");
 });
+
+function writeSkill(root: string, name: string, body: string): void {
+  const skillDir = join(root, "skills", name);
+  mkdirSync(join(skillDir, "references"), { recursive: true });
+  writeFileSync(
+    join(skillDir, "SKILL.md"),
+    `---\nname: ${name}\ndescription: Example\n---\n\n${body}`,
+  );
+  writeFileSync(join(skillDir, "references", "notes.md"), "# Notes\n");
+}
+
+function linkErrors(
+  root: string,
+  targetRoots?: Record<string, string[]>,
+): string[] {
+  const spy = spyOn(console, "error").mockImplementation(() => {});
+  try {
+    checkAgentHarness(["--root", root], {
+      skillTargetRoots: targetRoots
+        ? () =>
+            new Map(
+              Object.entries(targetRoots).map(([dir, roots]) => [
+                dir,
+                new Set(roots),
+              ]),
+            )
+        : undefined,
+    });
+    return spy.mock.calls
+      .map((call) => String(call[0]))
+      .filter((message) => message.includes("link"));
+  } finally {
+    spy.mockRestore();
+  }
+}
+
+test("reports skill links that do not resolve inside skills/", () => {
+  const root = createRoot();
+  writeMarketplace(root, []);
+  writeSkill(root, "other", "");
+  writeSkill(
+    root,
+    "linker",
+    [
+      "[ok](references/notes.md#notes) [other](../other/references/notes.md)",
+      "[web](https://example.com) [anchor](#section)",
+      "`[code](missing-inline.md)`",
+      "```md",
+      "[fenced](missing-fenced.md)",
+      "```",
+      "[gone](references/gone.md)",
+      "[outside](../../README.md)",
+      "",
+    ].join("\n"),
+  );
+
+  expect(linkErrors(root)).toEqual([
+    "ERROR: skills/linker/SKILL.md:12: broken link 'references/gone.md'",
+    "ERROR: skills/linker/SKILL.md:13: link '../../README.md' leaves skills/",
+  ]);
+});
+
+test("reports links to a skill missing from the linking skill's roots", () => {
+  const root = createRoot();
+  writeMarketplace(root, []);
+  writeSkill(root, "shared", "[only](../claude-only/references/notes.md)\n");
+  writeSkill(root, "claude-only", "[shared](../shared/references/notes.md)\n");
+
+  expect(
+    linkErrors(root, {
+      "skills/shared": ["~/.claude/skills", "~/.agents/skills"],
+      "skills/claude-only": ["~/.claude/skills"],
+    }),
+  ).toEqual([
+    "ERROR: skills/shared/SKILL.md:6: links to skills/claude-only, which is not installed in ~/.agents/skills",
+  ]);
+});

@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterEach, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
+import { skillTargetRoots } from "./install";
 
 const rootDir = resolve(import.meta.dir, "../../..");
 const cli = join(import.meta.dir, "..", "bin", "agent-config.ts");
@@ -524,6 +525,20 @@ test("only/exclude globs scope skill symlinks per target root", () => {
   expect(existsSync(join(home, ".claude", "skills", "claude-thing"))).toBe(
     false,
   );
+});
+
+test("skillTargetRoots maps each skill to its scoped target roots", () => {
+  const roots = skillTargetRoots(createScopedSkillsRoot());
+
+  expect(
+    Object.fromEntries(
+      [...roots].map(([skill, targets]) => [skill, [...targets].sort()]),
+    ),
+  ).toEqual({
+    "skills/plain-skill": ["~/.agents/skills", "~/.claude/skills"],
+    "skills/codex-thing": ["~/.claude/skills"],
+    "skills/claude-thing": ["~/.agents/skills"],
+  });
 });
 
 test("cleanup removes links scoped out of a target root", () => {

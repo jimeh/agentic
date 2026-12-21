@@ -52,7 +52,18 @@ type ThirdpartyLockEntry = {
   skillsCliVersion?: string | null;
 };
 
+export type HarnessOptions = {
+  /**
+   * Maps each installed skill's repo-relative source directory to the target
+   * roots it is linked into. When given, links between skills must point at a
+   * skill installed in every root the linking skill is installed in.
+   */
+  skillTargetRoots?: (root: string) => Map<string, Set<string>>;
+};
+
 const slugPattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const markdownLinkPattern = /\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+const urlSchemePattern = /^[a-z][a-z0-9+.-]*:/i;
 let failed = false;
 
 function usage(exitCode = 2): never {
@@ -524,7 +535,94 @@ function checkThirdpartySkills(): void {
   }
 }
 
-export function checkAgentHarness(args: string[] = []): number {
+function blankOut(text: string): string {
+  return text.replace(/[^\n]/g, " ");
+}
+
+// Blank code so link-like examples inside it are ignored while line numbers
+// stay accurate.
+function proseOnly(markdown: string): string {
+  return markdown
+    .replace(/^```[\s\S]*?^```/gm, blankOut)
+    .replace(/`[^`\n]*`/g, blankOut);
+}
+
+function lineAt(text: string, index: number): number {
+  return text.slice(0, index).split("\n").length;
+}
+
+function skillDirOf(path: string): string | null {
+  const [root, name] = path.split("/");
+  return root === "skills" && name ? `skills/${name}` : null;
+}
+
+function formatRoots(roots: Iterable<string>): string {
+  return [...roots].sort().join(", ");
+}
+
+function checkSkillLinks(targetRoots?: Map<string, Set<string>>): void {
+  for (const skillFile of skillFiles()) {
+    const skillDir = dirname(skillFile);
+    if (skillDirOf(skillDir) !== skillDir) {
+      continue;
+    }
+
+    const markdownFiles = collectFiles(skillDir)
+      .filter((file) => file.endsWith(".md"))
+      .sort();
+    for (const file of markdownFiles) {
+      const text = proseOnly(readFileSync(file, "utf8"));
+      for (const match of text.matchAll(markdownLinkPattern)) {
+        const href = match[1];
+        if (urlSchemePattern.test(href) || href.startsWith("#")) {
+          continue;
+        }
+
+        const location = `${file}:${lineAt(text, match.index ?? 0)}`;
+        const linkPath = decodeURI(href.split("#")[0]);
+        if (linkPath.startsWith("/")) {
+          reportError(`${location}: absolute link '${href}'`);
+          continue;
+        }
+
+        const target = relative(".", join(dirname(file), linkPath))
+          .split(sep)
+          .join("/");
+        const targetSkill = skillDirOf(target);
+        if (!targetSkill) {
+          reportError(`${location}: link '${href}' leaves skills/`);
+          continue;
+        }
+
+        if (!existsSync(target)) {
+          reportError(`${location}: broken link '${href}'`);
+          continue;
+        }
+
+        if (!targetRoots || targetSkill === skillDir) {
+          continue;
+        }
+
+        const linkerRoots = targetRoots.get(skillDir) ?? new Set<string>();
+        const installedRoots =
+          targetRoots.get(targetSkill) ?? new Set<string>();
+        const missing = [...linkerRoots].filter(
+          (targetRoot) => !installedRoots.has(targetRoot),
+        );
+        if (missing.length > 0) {
+          reportError(
+            `${location}: links to ${targetSkill}, which is not installed in ${formatRoots(missing)}`,
+          );
+        }
+      }
+    }
+  }
+}
+
+export function checkAgentHarness(
+  args: string[] = [],
+  options: HarnessOptions = {},
+): number {
   const { root } = parseArgs(args);
   const previousCwd = process.cwd();
   failed = false;
@@ -534,6 +632,7 @@ export function checkAgentHarness(args: string[] = []): number {
     checkSkillNames();
     checkPluginManifestsAndMarketplace();
     checkThirdpartySkills();
+    checkSkillLinks(options.skillTargetRoots?.(root));
   } finally {
     process.chdir(previousCwd);
   }

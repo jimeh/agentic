@@ -4,7 +4,7 @@ import {
   skillTestsCommand,
 } from "@jimeh/agent-harness";
 import { rulesCommand } from "@jimeh/agent-rules";
-import { installAgentConfig } from "./install";
+import { installAgentConfig, skillTargetRoots } from "./install";
 import { schemaCommand } from "./schema";
 
 function usage(exitCode = 2): never {
@@ -56,7 +56,7 @@ export async function main(args: string[]): Promise<number> {
     }
 
     if (command === "check" && args[1] === "harness") {
-      return checkAgentHarness(args.slice(2));
+      return checkAgentHarness(args.slice(2), { skillTargetRoots });
     }
 
     console.error(`Unknown command: ${args.join(" ")}`);

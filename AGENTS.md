@@ -182,7 +182,12 @@ Agent harness checks live in `packages/agent-harness` and run as part of
 `mise run lint`. They verify that skill frontmatter names are slug-safe and
 match their directories, vendored third-party skill locks match the checked-in
 content, local plugin manifests remain valid, and each published plugin matches
-its marketplace entry. Rendered global rule drift is checked by
+its marketplace entry. They also check that relative Markdown links in
+first-party skills resolve inside `skills/`, and that a link into another skill
+points at one installed in every target root the linking skill is installed in.
+Shared references, such as `skills/implement-feature/references/corrections.md`
+and `skills/review-code/references/performance.md`, live in one skill and are
+linked from others rather than copied. Rendered global rule drift is checked by
 `mise run rules:check`, which also runs as part of `mise run lint`.
 
 Executable skill tests live under `skills/*/tests/`, use names matching
