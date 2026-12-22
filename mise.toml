@@ -13,17 +13,17 @@ run_auto_install = true
 # --- Tools ---
 
 [tools]
+"github:colbymchenry/codegraph" = "1"
+"github:jimeh/treeboot" = "0"
+"npm:oxfmt" = "0"
+"npm:oxlint" = "1"
 actionlint = "1"
 bun = "1.3"
 lefthook = "2"
 markdownlint-cli2 = "0"
-oxfmt = "0"
-oxlint = "1"
 pinact = "4"
 shellcheck = "0"
 zizmor = "1"
-"github:colbymchenry/codegraph" = "1"
-"github:jimeh/treeboot" = "0"
 
 # --- Tasks ---
 
