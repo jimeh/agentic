@@ -71,7 +71,7 @@ claude-headless \
 ```
 
 The runner defaults to Opus 5.6 at high effort. Pass `--model fable` for Fable
-5.1 at high effort only when the user names Fable for this task. Pass an
+5.2 at high effort only when the user names Fable for this task. Pass an
 explicit `--effort` only when the user overrides the model-family default.
 Context size is Claude CLI's decision.
 

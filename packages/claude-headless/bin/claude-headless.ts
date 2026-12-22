@@ -82,7 +82,7 @@ function usage(exitCode = 2): never {
       "",
       "Options:",
       "  --artifact-dir <path>       Store run artifacts here",
-      "  --model <name>              opus (Opus 5.6) by default; fable pins Fable 5.1",
+      "  --model <name>              opus (Opus 5.6) by default; fable pins Fable 5.2",
       "  --effort <level>            Override the model-family default",
       "  --setting-sources <sources> Claude setting sources (default: user)",
       "  --permission-mode <mode>    Claude permission mode (default: plan)",
@@ -156,10 +156,10 @@ function parseArgs(argv: string[]): Options {
 // aliases may lag behind the newest release, so the mapping stays here. Effort
 // is always explicit because Opus 5.6 defaults to medium.
 const KNOWN_MODELS: Record<string, { effort: string; model: string }> = {
-  "claude-fable-5-1": { effort: "high", model: "claude-fable-5-1" },
+  "claude-fable-5-2": { effort: "high", model: "claude-fable-5-2" },
   "claude-opus-5-6": { effort: "high", model: "claude-opus-5-6" },
-  fable: { effort: "high", model: "claude-fable-5-1" },
-  "fable-5-1": { effort: "high", model: "claude-fable-5-1" },
+  fable: { effort: "high", model: "claude-fable-5-2" },
+  "fable-5-2": { effort: "high", model: "claude-fable-5-2" },
   opus: { effort: "high", model: "claude-opus-5-6" },
   "opus-5-6": { effort: "high", model: "claude-opus-5-6" },
 };

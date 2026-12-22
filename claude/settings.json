@@ -175,7 +175,7 @@
   "extraKnownMarketplaces": {},
   "effortLevel": "high",
   "modelSettings": {
-    "claude-fable-5-1": {
+    "claude-fable-5-2": {
       "effortLevel": "high"
     },
     "claude-opus-5-6": {

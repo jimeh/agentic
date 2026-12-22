@@ -187,7 +187,7 @@ if grep -Fx -- '--no-session-persistence' "$capture_dir/resume.args" >/dev/null;
 fi
 
 run_headless override --model fable --effort medium
-grep -Fx -- 'claude-fable-5-1' "$capture_dir/override.args" >/dev/null
+grep -Fx -- 'claude-fable-5-2' "$capture_dir/override.args" >/dev/null
 grep -Fx -- 'medium' "$capture_dir/override.args" >/dev/null
 if grep -Fx -- 'high' "$capture_dir/override.args" >/dev/null; then
   echo "explicit effort did not replace the model default" >&2
@@ -282,7 +282,7 @@ PATH="$fake_bin:$PATH" \
   FAKE_RUN_ID="fable-wrapper" \
   FABLE_API_KEY="test" \
   "$repo_root/bin/fable" < /dev/null >/dev/null 2>/dev/null
-grep -Fx -- 'claude-fable-5-1' "$capture_dir/fable-wrapper.args" >/dev/null
+grep -Fx -- 'claude-fable-5-2' "$capture_dir/fable-wrapper.args" >/dev/null
 grep -Fx -- 'high' "$capture_dir/fable-wrapper.args" >/dev/null
 if grep -F '[1m]' "$capture_dir/fable-wrapper.args" >/dev/null; then
   echo "fable wrapper forced 1M context" >&2
