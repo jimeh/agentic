@@ -175,7 +175,8 @@ Put the whole report in the final message, not in a file.
 - Repro scripts: keep the driver scripts you ran, each runnable from a fresh
   start of the app with one command, and list those commands. A re-check replays
   them.
-- Cleanup confirmation.
+- Cleanup confirmation, including that every browser session you opened is
+  closed.
 
 ## Follow-up round
 

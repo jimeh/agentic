@@ -14,7 +14,10 @@ tool behavior changes between versions.
    for drags, and `page.keyboard` for keys. Repeat the main path in a second
    engine, such as WebKit, when the app supports more than one.
 2. **agent-browser** in a fresh named session for each run, with absolute
-   screenshot paths and a bounded timeout around `screenshot`.
+   screenshot paths and a bounded timeout around `screenshot`. Every session is
+   a separate Chrome, so each script closes the session it opened, on failure
+   too: `trap 'agent-browser --session "$NAME" close' EXIT`. Run at most three
+   sessions at once.
 3. **Host preview tools**, such as T3 Code's `preview_*` tools, only for checks
    that need no screenshot or snapshot. Their snapshots have timed out against a
    local app, from parent threads and child tasks alike, while clicks and keys
@@ -145,6 +148,10 @@ file and line.
   and include the URL in every state check's positive signal.
 - **Screenshots hang.** agent-browser `screenshot` has hung in fresh sessions
   while `snapshot` still worked. Switch drivers rather than retrying.
+- **Unclosed sessions exhaust memory.** An agent-browser session keeps its
+  Chrome running after the script ends, until an idle timeout that defaults to
+  an hour. One review left 35 open and locked up the machine. Close your own
+  sessions by name; `close --all` also closes other agents' sessions.
 - **Relative paths write into the repository.** agent-browser resolves relative
   screenshot paths against the working directory.
 - **A click scrolls wide elements.** Playwright's `locator.click()` scrolls the
