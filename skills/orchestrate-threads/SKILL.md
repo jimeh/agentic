@@ -102,8 +102,8 @@ restarts reviews over trivial commits. When every worker hits the same
 environment defect, propose fixing it to the user instead of writing a
 workaround into each brief. End with this contract:
 
-> **Ready** means out of draft, the head contains the current base, required
-> checks and reviews pass, no valid blocking feedback is unresolved, and the
+> **Ready** means out of draft, required checks and reviews pass on the base the
+> head has, current or not, no valid blocking feedback is unresolved, and the
 > workflow's reviews cover every material change. Corrections you may verify
 > yourself, and rebases that the rule below exempts, need no new review; list
 > them in the report. Never merge; list the review threads you leave open.
@@ -113,11 +113,15 @@ workaround into each brief. End with this contract:
 > summary, decisions you made, open threads and why, gaps, and what the user
 > should check by hand. Then end the turn.
 >
-> To catch up with the base, rebase onto it as the `rebase` skill describes and
-> force-push with lease to this pull request's branch, which you manage
-> exclusively. When the rebase had conflicts, or the base changed files this
-> pull request touches or behavior it relies on, have the affected review check
-> the result; otherwise CI and `git range-diff` are enough.
+> Do not rebase just because the base moved, even when a branch rule requires
+> the current base. Catch up when the coordinator asks, which it does when this
+> pull request is next to merge, or earlier when your own work needs it, such as
+> a conflict that stops CI or a base change you depend on. To catch up, rebase
+> onto the base as the `rebase` skill describes and force-push with lease to
+> this pull request's branch, which you manage exclusively. When the rebase had
+> conflicts, or the base changed files this pull request touches or behavior it
+> relies on, have the affected review check the result; otherwise CI and
+> `git range-diff` are enough.
 >
 > Decide what the global Decisions rules leave to you. Ask the user the rest in
 > your own thread, not the coordinator, mockup picks included: one short list
@@ -147,15 +151,20 @@ workaround into each brief. End with this contract:
 
 ## Merge
 
-Merge granted pull requests one at a time. Before each, check the readiness rule
-yourself against the current pull request, including feedback posted since the
-last report, and check that the user confirmed or waived the hand checks and
-accepted the open threads from a report for the current head, or from an earlier
-one when nothing since could affect them. Check that `closingIssuesReferences`
-lists only the right issues.
+Merge granted pull requests one at a time. When the next one in line is
+otherwise clear to merge but does not contain the current base, ask that worker
+alone to catch up and wait for its new report. Before each merge, check that the
+head still contains the base, check the readiness rule yourself against the
+current pull request, including feedback posted since the last report, and check
+that the user confirmed or waived the hand checks and accepted the open threads
+from a report for the current head, or from an earlier one when nothing since
+could affect them. Check that `closingIssuesReferences` lists only the right
+issues.
 
-After a merge, tell the other active workers on that base that it moved. If the
-base then fails its checks, stop merging and tell the user.
+After a merge, do not tell the other workers that the base moved. Message one
+only when the merge matters to its work in progress, such as a changed interface
+it builds on. If the base fails its checks after the merge, stop merging and
+tell the user.
 
 ## Wrap Up a Thread
 
