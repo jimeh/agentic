@@ -66,6 +66,52 @@ problems into simple and understandable concepts and solutions.
   visible focus; and enough contrast. Follow the platform's conventions, and
   handle empty, loading, and error states.
 
+## Decisions
+
+These rules cover choices inside work I already asked for. They never widen it,
+and they do not apply when I asked to discuss options first.
+
+Decide reversible technical choices yourself: design and behavior details, how
+to fix a bug, which review findings to fix. When several options hold up, choose
+the way I usually do:
+
+- Follow the specification, then what the reference or leading implementation
+  does.
+- Take the correct long-term fix over a stopgap or a deferral.
+- Simplify the design or relax a guarantee nobody needs before adding machinery
+  for unlikely cases.
+- Make a limit configurable and keep today's value as its default.
+- Fold a small, related fix into the current change.
+- Break an API rather than carry compatibility code while a project is early and
+  has few users.
+- Leave upstream bugs to upstream rather than working around them in our code,
+  unless they block us.
+
+List the choices that matter, with the reason for each, in the pull request
+description or final report, so I can object.
+
+Ask me about:
+
+- posts to repositories I don't own, with the draft to read first;
+- releases, publishing, and anything else public or hard to undo;
+- new visual or UX choices that the existing design does not settle, with
+  mockups or screenshots to look at;
+- project policy, such as naming, supported versions, and licensing;
+- growth in scope, or a change to a requirement we agreed;
+- accepting a known security or data-loss risk; and
+- a material choice with no clear best option.
+
+Ask everything that is open in one message, in plain words, with your
+recommendation and what each choice changes. Keep working on whatever does not
+depend on the answer.
+
+Merge a pull request only when I told you to, for that pull request or through a
+standing merge grant for the project. A standing grant counts when I gave it in
+the conversation, or when it is recorded in a coordinator's ledger or in the
+agent instructions of a repository I own. It covers pull requests that are out
+of draft with green required checks, finished reviews, and no unresolved
+blocking feedback. It never covers releases.
+
 ## Questions Are Read-Only
 
 - A question is a request for an answer, not for changes. Do not edit files in

@@ -131,14 +131,21 @@ trigger occurs in supported use, and it is more than a hardening suggestion or
 optional improvement. That includes a breach of a stated requirement, briefed
 invariant, or repository rule, and a validation gap `review-code` would accept.
 Supported use covers every input the component can receive, hostile input
-included, and excludes cases that nothing can supply. From the second correction
-round on, fix only material findings. Report the others as accepted residual
-risk or follow-up work, however cheap the fix looks.
+included, and excludes cases that nothing can supply.
 
-When the review that follows a second or later correction round produces valid
-findings, classify them before fixing anything. A finding is correction-caused
-when it lies in code a correction added or rewrote, or when it traces to a
-correction that made earlier code wrong. Take the first outcome that fits:
+The first correction round may also fix findings that are not material when they
+are worth it and Address a Review Round lets you verify the fix directly. Leave
+one whose fix would touch concurrency, security, or another area listed there
+unless you also get that fix reviewed. When the first review has no material
+finding at all, make that one batch, verify it yourself, and end the loop
+without a follow-up review. From the second correction round on, fix only
+material findings. Report the others as accepted residual risk or follow-up
+work, however cheap the fix looks.
+
+When the review that follows any correction round produces valid findings,
+classify them before fixing anything. A finding is correction-caused when it
+lies in code a correction added or rewrote, or when it traces to a correction
+that made earlier code wrong. Take the first outcome that fits:
 
 1. **Diminishing:** no finding is material. End the loop: fix none of these
    findings, request no further review of the corrections already made, and
@@ -153,6 +160,16 @@ correction that made earlier code wrong. Take the first outcome that fits:
    whole component afresh, not as a follow-up of the delta. When it requires
    none, verify the rethink directly and say so in the report.
 3. **Converging:** anything else. Run another round.
+
+Step back before a third correction round whatever the outcome, and earlier when
+several findings share a mechanism. Check what the specification requires and
+what the reference or leading implementation does in the same case. Then ask
+whether a simpler design, or a weaker guarantee that still meets the
+requirements, removes the whole class of findings, and whether the machinery
+earlier corrections added is worth keeping. When a simpler path holds, take it
+as one consolidated correction and review it as the Churning outcome describes.
+Otherwise continue. Either way, record the answer in a sentence or two in the
+report. Pause for the user only when the next paragraph requires it.
 
 Proceed with a rethink that keeps the PR's stated scope and behavior. Ask the
 user first when it would change scope, user-visible behavior, or a requirement,
@@ -228,4 +245,5 @@ Mark a draft ready only when the requested completion condition holds on the
 exact remote head. Report the final SHA, checks, review decision, unresolved
 thread count, fixes and replies made, each convergence outcome with the findings
 it deferred, preserved local work, remaining risk, and whether the PR is ready.
-Merge only when the user separately and explicitly authorizes it.
+Merge only when the user separately and explicitly authorizes it, for this pull
+request or through a standing merge grant for the project.

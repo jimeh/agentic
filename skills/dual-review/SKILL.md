@@ -7,7 +7,10 @@ description: >-
 
 # Dual Review
 
-Do not infer dual review from change size, risk, PR filing, or babysitting.
+Do not infer dual review from change size, risk, PR filing, or babysitting. A
+plan or design document that a delivery workflow ships gets the single review
+that `plan-feature` describes instead, unless the user asks for dual review of
+that document.
 
 When the user asks for a dual review of a pull request that the active GitHub
 CLI account did not author and the user has not taken over, also apply
@@ -44,9 +47,9 @@ existing review conclusions unless the user asked to verify those conclusions or
 `review-pr` is running a follow-up round.
 
 Run both channels regardless of known or unknown implementation provenance. Do
-not infer authorship, weight findings by engine, or substitute two sessions from
-one engine. Reliable provenance may describe an independence limitation, but it
-does not decide whether a finding is correct.
+not infer authorship or weight findings by engine. Reliable provenance may
+describe an independence limitation, but it does not decide whether a finding is
+correct.
 
 Start one initial attempt per reviewer and let each provider-specific skill own
 its process lifetime. A coordination deadline is a status and escalation
@@ -56,11 +59,21 @@ resumable sessions when follow-up is expected, otherwise clean up one-shot
 artifacts. Check liveness before retrying, retry only a diagnosed terminal or
 transient failure, and do not loop blindly.
 
+When one engine stays unavailable, such as through a usage limit, an outage, or
+a policy refusal, replace it with a second fresh reviewer on the other engine
+that does not see the first one's report. Give both the same brief, and ask one
+to concentrate on requirements and correctness and the other on failure paths,
+concurrency, and tests. Never retry or reword a request to get past a policy
+refusal. This fallback satisfies a workflow that requires dual review, but
+report it as same-engine coverage with the missing engine and the reason. When
+neither engine is available, the review is incomplete.
+
 ## Reconcile the Reports
 
 Accept a report only when it completed successfully and identifies the intended
 revision. Return useful partial evidence, but mark the dual review incomplete if
-either channel failed, was empty, or covered an ambiguous or stale revision.
+either report is missing after the fallback above, is empty, or covers an
+ambiguous or stale revision.
 
 Wait for both initial reports before acting on either. Treat reports as
 evidence, not votes. Apply `review-code` finding acceptance to each candidate.
@@ -74,6 +87,19 @@ review as stale.
 
 ## Continue When Requested
 
+When the reviews serve a correction loop on the user's own change, check that
+another round is due before starting it. None is when:
+
+- the last review had no material finding, and nothing material changed since;
+  or
+- every change since then is documentation, wording, mechanical, or test-only,
+  and the caller verified it directly.
+
+Then tell the caller the loop has ended, rather than reviewing the new head for
+its own sake. The Check Convergence section of `babysit-pr` defines material
+findings, the step back before a third correction round, and when to ask the
+user; read it before the first continuation.
+
 When a caller supplies both prior reviewer sessions, findings, and prior and new
 immutable base-head pairs, apply the `review-code` continuation criteria to both
 reviewers. Resume only when both sessions qualify and remain available. For a
@@ -82,7 +108,8 @@ reviewer that ran as a T3 child task, follow `t3-delegation` for continuation.
 Use fresh reviewers when continuation is unavailable, revision identity is
 uncertain, incremental coverage is ambiguous, or scope materially broadened. The
 caller decides when both perspectives need renewed review; this skill executes
-and reconciles that review. Brief resumed reviewers as `review-code` prescribes
+and reconciles that review. Brief resumed reviewers, and fresh ones that only
+replace an unavailable session or follow a rebase, as `review-code` prescribes
 for follow-up rounds; fresh reviewers of a broadened or rethought scope get an
 initial brief. Keep each finding's origin through reconciliation, because the
 caller's convergence decision depends on it.

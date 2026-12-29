@@ -143,7 +143,9 @@ reviewed. Check each finding against the code before revising the plan, and
 carry material disagreements into the open questions.
 
 Run one reviewer for one round, then verify the revisions yourself. Ask for a
-second round only when the revision changed the approach.
+second round only when the revision changed the approach. The same limit holds
+when the plan is delivered as its own pull request: later commits that refine
+its wording or details need no new review.
 
 ## Accept and Hand Over
 
