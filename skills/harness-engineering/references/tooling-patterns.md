@@ -108,7 +108,8 @@ in proportion to the repository's risk.
 For GitHub Actions projects, expect a local workflow-check task unless the repo
 has a documented reason not to support one. Standard checks are:
 
-- `actionlint` for workflow syntax and expression checks
+- `arbitre`, or an established equivalent, for workflow syntax and expression
+  checks (see [GitHub Actions tooling](tooling-github-actions.md))
 - `zizmor --offline .` for GitHub Actions security findings
 - `pinact` for pinning, checking, updating, and verifying action versions
 - full-length SHA pins for third-party actions where practical
@@ -117,13 +118,14 @@ has a documented reason not to support one. Standard checks are:
 Map CI jobs to local commands where possible. If a job is CI-only, say so in the
 agent docs.
 
-It is fine to standardize `actionlint`, `zizmor`, and `pinact` as mise-managed
+It is fine to standardize `arbitre`, `zizmor`, and `pinact` as mise-managed
 tools because they are project-level CI/workflow utilities rather than runtime
 package dependencies.
 
-Use `actionlint` default discovery instead of a narrow workflow glob so `.yml`
-and `.yaml` files stay covered. Run `zizmor` offline by default for local agent
-loops; use online or token-backed checks only when the repo documents that need.
+Use `arbitre` default discovery instead of a narrow workflow glob so `.yml` and
+`.yaml` workflows, composite actions, and `dependabot.yml` stay covered. Run
+`zizmor` offline by default for local agent loops; use online or token-backed
+checks only when the repo documents that need.
 
 ## Tool Surface Hygiene
 

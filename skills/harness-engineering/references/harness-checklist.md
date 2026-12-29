@@ -141,7 +141,8 @@ only the relevant sections.
 
 ## GitHub Actions
 
-- Workflow syntax and expressions are checked with `actionlint`.
+- Workflow syntax and expressions are checked with `arbitre` or an established
+  equivalent such as `actionlint`.
 - Workflow security posture is checked with `zizmor`, normally in offline mode.
 - Third-party actions and reusable workflows are pinned with `pinact` or an
   equivalent documented tool.
