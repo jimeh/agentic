@@ -93,8 +93,7 @@ another round is due before starting it. None is when:
 - the last review had no material finding, and nothing material changed since;
   or
 - every change since then is an obvious correction that the caller's follow-up
-  routing lets it verify directly, and it did. Rewriting the test that proves a
-  material behavior is not one.
+  routing lets it verify directly, and it did.
 
 Then tell the caller the loop has ended, rather than reviewing the new head for
 its own sake. The Check Convergence section of `babysit-pr` defines material

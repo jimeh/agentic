@@ -81,7 +81,8 @@ the way I usually do:
 - Simplify the design or relax a guarantee nobody needs before adding machinery
   for unlikely cases.
 - Make a limit configurable and keep today's value as its default.
-- Fold a small, related fix into the current change.
+- Fold in a small, related fix when it sits in code the change already touches.
+  Suggest any other fix instead of making it.
 - Break an API rather than carry compatibility code while a project is early and
   has few users.
 - Leave upstream bugs to upstream rather than working around them in our code,
@@ -93,13 +94,13 @@ description or final report, so I can object.
 Ask me about:
 
 - posts to projects I don't maintain, with the draft to read first, unless I
-  already told you to post without showing it to me;
+  already told you to post without showing it to me or gave a `review-pr`
+  posting grant;
 - releases, publishing, and anything else public or hard to undo;
 - new visual or UX choices that the existing design does not settle, with
   mockups or screenshots to look at;
 - project policy, such as naming, supported versions, and licensing;
-- growth in scope beyond a small, related fix, or a change to a requirement we
-  agreed;
+- growth in scope, or a change to a requirement we agreed;
 - accepting a known security or data-loss risk; and
 - a material choice with no clear best option.
 
@@ -316,7 +317,8 @@ Declaring `local path` still changes `$PATH` inside that function.
 
 When a skill applies, treat it as the workflow source of truth. These rules fill
 the gaps it does not cover. The limits in Blast Radius and Decisions on what
-needs my approval still bind inside every skill.
+needs my approval still bind inside every skill. Approval I already gave counts,
+including for the steps that a workflow I selected names in my own projects.
 
 ## Writing
 

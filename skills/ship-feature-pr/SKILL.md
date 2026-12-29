@@ -191,7 +191,7 @@ is over:
   as Babysit to Readiness describes.
 - **Before a third correction round:** step back and look for a simpler design
   first. Pause for the user only when it would change scope, user-visible
-  behavior, or a requirement.
+  behavior, or a requirement, or accept a security or data-loss risk.
 - **Before a fifth:** ask the user, unless they set a correction budget.
 
 The Check Convergence section of `babysit-pr` defines these terms and how to

@@ -100,7 +100,8 @@ test and review evidence when its revision is an ancestor and the new delta
 cannot invalidate it. Choose follow-up review by affected risk:
 
 - Inspect and verify obvious documentation, hygiene, mechanical, or test-only
-  corrections directly.
+  corrections directly. Rewriting the test that proves a material behavior is
+  not an obvious correction.
 - By default, ask the reviewer whose findings the fix addresses to verify it.
 - Re-run all required independent perspectives only when the fix changes
   concurrency, lifecycle, cancellation or timeouts, shared state, persistence,
