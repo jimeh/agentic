@@ -178,7 +178,17 @@ Continue an earlier review only when its session and revisions remain available,
 each prior revision is an ancestor of its new counterpart, and the scope is a
 genuine continuation. Inspect the effects of both base and head deltas and
 identify the new pair covered. Use a fresh review when revision identity or
-incremental coverage is uncertain or scope materially broadened.
+incremental coverage is uncertain or scope materially broadened. A fresh
+reviewer that only replaces an unavailable session, or follows a rebase, still
+gets a follow-up brief as described below, with the earlier findings.
+
+A workflow's reviews cover a head when every material change up to it was
+reviewed, across one or more rounds. A new SHA alone opens no gap: corrections
+the owning workflow may verify directly need no review, and neither does a
+rebase without conflicts when inspection shows that the new base commits cannot
+affect the change, neither in the files it touches nor in behavior it relies on.
+Name those commits and the last revision the reviewers read when reporting
+coverage.
 
 ## Scope Follow-Up Rounds
 
@@ -198,10 +208,10 @@ Mark each finding as located in the original change or in correction code, and
 name the earlier finding whose fix it traces to when there is one. Report which
 prior findings are resolved.
 
-When the review of a second or later batch of corrections still produces
-findings, the workflow that owns the corrections decides how to proceed before
-fixing any of them. The Check Convergence section of `babysit-pr` defines that
-decision; apply it when the owning workflow has no rule of its own.
+When the review of a batch of corrections still produces findings, the workflow
+that owns the corrections decides how to proceed before fixing any of them. The
+Check Convergence section of `babysit-pr` defines that decision; apply it when
+the owning workflow has no rule of its own.
 
 ## Report
 
