@@ -123,8 +123,8 @@ number of installed tools or controls is not a maturity score.
 
 - Dependency intake uses native package-manager cooldowns or equivalent policy
   where supported.
-- GitHub Actions workflows are checked with `actionlint`, `zizmor`, and action
-  pinning tooling when present.
+- GitHub Actions workflows are checked with `arbitre` or an established
+  equivalent, `zizmor`, and action pinning tooling when present.
 - Third-party actions and reusable workflows are pinned and updateable through
   documented tooling where practical.
 - CI permissions, secrets, lockfiles, and generated workflow artifacts have
