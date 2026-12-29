@@ -134,13 +134,13 @@ Supported use covers every input the component can receive, hostile input
 included, and excludes cases that nothing can supply.
 
 The first correction round may also fix findings that are not material when they
-are worth it and Address a Review Round lets you verify the fix directly. Leave
-one whose fix would touch concurrency, security, or another area listed there
-unless you also get that fix reviewed. When the first review has no material
-finding at all, make that one batch, verify it yourself, and end the loop
-without a follow-up review. From the second correction round on, fix only
-material findings. Report the others as accepted residual risk or follow-up
-work, however cheap the fix looks.
+are worth it and Address a Review Round lets you verify the fix directly. Report
+one whose fix would need a review instead of fixing it, unless material findings
+already require that review. When the first review has no material finding at
+all, make that one batch, verify it yourself, and end the loop without a
+follow-up review. From the second correction round on, fix only material
+findings. Report the others as accepted residual risk or follow-up work, however
+cheap the fix looks.
 
 When the review that follows any correction round produces valid findings,
 classify them before fixing anything. A finding is correction-caused when it
@@ -173,7 +173,8 @@ report. Pause for the user only when the next paragraph requires it.
 
 Proceed with a rethink that keeps the PR's stated scope and behavior. Ask the
 user first when it would change scope, user-visible behavior, or a requirement,
-or when it means accepting a known limitation.
+or when it means accepting a known security or data-loss risk. A weaker
+guarantee that stays within those limits needs no question; report it.
 
 Ask the user when the review of a rethought component still finds a material
 defect in it. Without an explicit user budget, also ask before a fifth
@@ -232,9 +233,9 @@ remote head and required gates before finishing.
 
 Route actionable CI failures and new feedback through the same bounded loop. If
 an explicit user budget is exhausted or repeated attempts make no progress, a
-required reviewer is unavailable, a user decision is needed, permissions fail,
-or external state cannot progress, leave the PR in its safe current state and
-report the blocker.
+required reviewer is unavailable with no permitted replacement, a user decision
+is needed, permissions fail, or external state cannot progress, leave the PR in
+its safe current state and report the blocker.
 
 A slow reviewer or a long job is not a blocker. Under a host watch, end the turn
 with one line saying what the PR is waiting for and leave the watch running.

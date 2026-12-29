@@ -16,12 +16,14 @@ Do not infer this workflow from requests to implement, file a PR, or babysit.
 Use `implement-feature`, `commit`, `file-pr`, and `babysit-pr` for those
 requests unless the user explicitly selects this skill.
 
-When the pull request delivers a plan, design, or other document for people to
+When the pull request contains only a plan or design document for people to
 read, review it as the Review the Plan section of `plan-feature` describes: one
-reviewer on the other engine, one round, and your own check of the revisions.
-That one review also serves as the plan review. Skip `dual-review` and
-`ux-review`, and let the implementation's pull request test the plan's details.
-Skills, prompts, and agent rules change behavior, so treat them as code.
+reviewer on the other engine, one round, and your own check of the revisions,
+with a second round only if the approach changed. That review also serves as the
+plan review and replaces every `dual-review` and `ux-review` step below. Let the
+implementation's pull request test the plan's details. Skills, prompts, and
+agent rules change behavior, so treat them, and any pull request that also
+contains code, as code.
 
 ## Preserve the Delivery Checkout
 
@@ -49,8 +51,7 @@ Resolve the remote base and run the preflight below, then use `plan-feature` to
 settle and freeze the implementation contract, including its verification map
 and, for a user-facing change, its experience decisions. For a non-trivial
 feature, ask it for a plan review, and ask for a plan file when the implementer
-will need one. Material product, scope, or architecture choices go back to the
-user unless they explicitly delegated them.
+will need one. Choices that `plan-feature` returns to the user go back to them.
 
 Deliver one pull request per run. When the contract splits into several pull
 requests, settle the split and deliver the one that should land first. Report
@@ -77,9 +78,11 @@ user's consent, ask for it now, while the user is present; it covers this run's
 reviews.
 
 When commits are signed, check before starting work that the signing key is
-unlocked, and ask the user to unlock it while they are present. For GPG,
-`gpg-connect-agent 'keyinfo --list' /bye` shows a `1` in the cached column of an
-unlocked key without prompting.
+unlocked, and ask the user to unlock it while they are present. For GPG, take
+the signing key's keygrip from `gpg --list-secret-keys --with-keygrip` and find
+its row in `gpg-connect-agent 'keyinfo --list' /bye`, which does not prompt. A
+`1` in the cached column means unlocked, and protection `C` means it has no
+passphrase.
 
 Honor explicit user correction budgets, and with or without one follow Stop the
 Review Loop below. Reassess repeated unsuccessful attempts; ask for a decision
@@ -189,7 +192,7 @@ is over:
 - **Before a third correction round:** step back and look for a simpler design
   first. Pause for the user only when it would change scope, user-visible
   behavior, or a requirement.
-- **Before a fifth:** ask the user.
+- **Before a fifth:** ask the user, unless they set a correction budget.
 
 The Check Convergence section of `babysit-pr` defines these terms and how to
 handle fixes that keep causing new defects. Read it before the first correction

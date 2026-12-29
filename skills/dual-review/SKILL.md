@@ -92,8 +92,9 @@ another round is due before starting it. None is when:
 
 - the last review had no material finding, and nothing material changed since;
   or
-- every change since then is documentation, wording, mechanical, or test-only,
-  and the caller verified it directly.
+- every change since then is an obvious correction that the caller's follow-up
+  routing lets it verify directly, and it did. Rewriting the test that proves a
+  material behavior is not one.
 
 Then tell the caller the loop has ended, rather than reviewing the new head for
 its own sake. The Check Convergence section of `babysit-pr` defines material
@@ -108,15 +109,15 @@ reviewer that ran as a T3 child task, follow `t3-delegation` for continuation.
 Use fresh reviewers when continuation is unavailable, revision identity is
 uncertain, incremental coverage is ambiguous, or scope materially broadened. The
 caller decides when both perspectives need renewed review; this skill executes
-and reconciles that review. Brief resumed reviewers, and fresh ones that only
-replace an unavailable session or follow a rebase, as `review-code` prescribes
-for follow-up rounds; fresh reviewers of a broadened or rethought scope get an
-initial brief. Keep each finding's origin through reconciliation, because the
-caller's convergence decision depends on it.
+and reconciles that review. Brief resumed reviewers and their fresh replacements
+as `review-code` prescribes for follow-up rounds; fresh reviewers of a broadened
+or rethought scope get an initial brief. Keep each finding's origin through
+reconciliation, because the caller's convergence decision depends on it.
 
 ## Report
 
 Use the `review-code` reporting contract, adding separate reviewer and
 validation/test verdicts for each channel, meaningful disagreements or
 dismissals, and any session handles needed by a caller. Never describe
-one-channel, partial, or stale coverage as a completed current dual review.
+one-report, partial, or stale coverage as a completed current dual review, or
+the same-engine fallback as cross-engine coverage.

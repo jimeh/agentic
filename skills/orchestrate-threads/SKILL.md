@@ -21,14 +21,15 @@ T3 Code, say so and stop.
 - Merge only pull requests the user told you to merge: by name, as a named set,
   such as the pull requests for named features, or through a standing grant for
   the project. Record each grant and its scope in `ledger.md`. When the project
-  has no standing grant, ask once whether the user wants to give one. No set or
-  standing grant covers a release or a deployment; those need the user to name
-  them. Never bypass branch protection, as with `--admin`.
+  has no standing grant, ask once whether the user wants to give one, and record
+  a refusal too. No set or standing grant covers a release, nor a merge that
+  triggers a deployment unless the grant says so. Never bypass branch
+  protection, as with `--admin`.
 - The user chooses each worker's workflow, such as `ship-feature-pr`, per thread
   or as a standing choice. When none is recorded, ask. A standing choice does
   not cover documentation, license, or configuration chores; ask or use a
-  lighter workflow for those. A pull request that delivers a plan gets the one
-  review round that `plan-feature` describes, not dual review.
+  lighter workflow for those. A pull request that contains only a plan gets the
+  review that `plan-feature` describes, not dual review.
 - Investigate and discuss here; implementation goes to workers.
 
 ## Keep a Ledger
@@ -38,11 +39,13 @@ checkout, in
 `${XDG_STATE_HOME:-$HOME/.local/state}/orchestrate-threads/<owner>-<repo>/`:
 
 - **`ledger.md`** holds what must never be missed: standing decisions and
-  standing rules for briefs, merge grants still in force with their scope, the
-  merge order, open items, what awaits cleanup, and one line per active thread
-  with its link, pull request, state, next action, and file under `threads/`.
-  Its first line says to reload `orchestrate-threads` after a compaction. Read
-  it whole after a compaction and whenever your memory of the work is uncertain.
+  standing rules for briefs, temporary restrictions still in force, such as a
+  merge pause, merge grants still in force with their scope, the merge order,
+  open items, what awaits cleanup, and one line per active thread with its link,
+  pull request, state, next action, and file under `threads/`. Its first line
+  says to reload `orchestrate-threads` after a compaction. Read it whole before
+  any other work when this skill loads, after a compaction, and whenever your
+  memory of the work is uncertain.
 - **`threads/<slug>.md`** holds the detail of one active thread: what it covers,
   the user's decisions about it, skipped steps, hand checks, and known risks.
   Read it before you act on that thread: when it reports, before you message or
@@ -62,9 +65,11 @@ decision.
 
 When the project still has a single-file `<owner>-<repo>.md` ledger, convert it
 before other work. Build the new files from it, checking what is still active
-against GitHub and the threads themselves. Carry over every grant in force and
-standing decision with its original scope, and ask the user about any that is
-unclear. Then move the old file unchanged into `archive/`.
+against GitHub and the threads themselves. Carry over every grant in force,
+standing decision, and restriction with its original scope. Copy an unclear one
+word for word into the open items as unconfirmed and ask the user; until they
+answer, an unclear grant is not in force and an unclear restriction is. Once
+every one is accounted for, move the old file unchanged into `archive/`.
 
 ## Launch a Worker
 
@@ -76,12 +81,12 @@ Call `t3_thread_launch` with a `workspaceStrategy` of type `worktree`, the base
 branch as `baseRef`, and `startFromOrigin: true`. Workers use this thread's
 provider, model, and mode unless the user chose others; ask which model to use
 when this thread runs on Fable 5.2. Set the effort explicitly in
-`modelSelection.options`, at high unless the user chose another, because an
-omitted effort can fall back to a lower default. Workers need `full-access` to
-push, run `gh`, and start their reviewers, so when this thread runs in another
-mode, ask the user to switch it before launching. When commits are signed, check
-that the signing key is unlocked, as `ship-feature-pr` shows, before launching
-work that will run unattended.
+`modelSelection.options`, to this thread's own unless the user chose another,
+because an omitted effort can fall back to a lower default. Workers need
+`full-access` to push, run `gh`, and start their reviewers, so when this thread
+runs in another mode, ask the user to switch it before launching. When commits
+are signed, check that the signing key is unlocked, as `ship-feature-pr` shows,
+before launching work that will run unattended.
 
 The first message is the whole brief, since the worker has no history. Include
 this thread's id as the coordinator (`currentThreadId` from `t3_thread_list`),
@@ -100,8 +105,8 @@ workaround into each brief. End with this contract:
 > **Ready** means out of draft, the head contains the current base, required
 > checks and reviews pass, no valid blocking feedback is unresolved, and the
 > workflow's reviews cover every material change. Corrections you may verify
-> yourself and clean rebases need no new review; list them in the report. Never
-> merge; list the review threads you leave open.
+> yourself, and rebases that the rule below exempts, need no new review; list
+> them in the report. Never merge; list the review threads you leave open.
 >
 > When ready, and again after any later change to the head, report to the
 > coordinator with `t3_thread_send` in `auto` mode: the URL and head SHA, a
@@ -110,9 +115,9 @@ workaround into each brief. End with this contract:
 >
 > To catch up with the base, rebase onto it as the `rebase` skill describes and
 > force-push with lease to this pull request's branch, which you manage
-> exclusively. When the rebase had conflicts or the base changed files this pull
-> request touches, have the affected review check the result; otherwise CI and
-> `git range-diff` are enough.
+> exclusively. When the rebase had conflicts, or the base changed files this
+> pull request touches or behavior it relies on, have the affected review check
+> the result; otherwise CI and `git range-diff` are enough.
 >
 > Decide what the global Decisions rules leave to you. Ask the user the rest in
 > your own thread, not the coordinator, mockup picks included: one short list

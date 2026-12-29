@@ -32,8 +32,10 @@ outdated parts as proposed changes rather than editing its file.
 
 Read the code the change will touch: callers, data flow, state ownership,
 lifecycle, errors, external boundaries, tests, and conventions. Fill small,
-code-grounded gaps directly. Return material product, scope, behavior, or
-architecture choices to the user, unless they explicitly delegated them.
+code-grounded gaps directly. Decide what the global Decisions rules leave to you
+and record it in the contract. Return the other material product, scope,
+behavior, or architecture choices to the user, unless they explicitly delegated
+them.
 
 When the shape itself is in question, such as module boundaries or competing
 designs, use `architect` first. It recommends a shape; the user chooses unless
@@ -143,9 +145,9 @@ reviewed. Check each finding against the code before revising the plan, and
 carry material disagreements into the open questions.
 
 Run one reviewer for one round, then verify the revisions yourself. Ask for a
-second round only when the revision changed the approach. The same limit holds
-when the plan is delivered as its own pull request: later commits that refine
-its wording or details need no new review.
+second and last round only when the revision changed the approach. The same
+limit holds when the plan is delivered as its own pull request: later commits
+that refine its wording or details need no new review.
 
 ## Accept and Hand Over
 
