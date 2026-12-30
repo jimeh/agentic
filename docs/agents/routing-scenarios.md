@@ -80,6 +80,10 @@ independent evaluator. Do not perform GitHub mutations during scenario checks.
 | A thread's PR merges and it was the last one under a named-set grant                                                        | Settle the thread, archive its file, and move the used grant to `archive/grants.md`; delete neither.                                                                                   |
 | Thread launches a top-level thread in another project for work whose result it needs                                        | The brief names this thread and asks for one report on completion or a blocker; no polling reads.                                                                                      |
 | Thread launches a top-level thread, on this machine or a linked one                                                         | t3_thread_launch without delegatedFrom, which would hide the thread from the user.                                                                                                     |
+| Worker on a linked machine finds its link to the coordinator's machine expired                                              | It opens the link card, tells the user in its own thread, carries on, and ends its turn with any report it cannot send. Once linked again, it sends the latest.                        |
+| Coordinator, compacted since the launch, is woken by the completion of a linked machine's worker that cannot reach it       | Reload the reference and read the thread: the first run may have ended on a question. Tell the user later reports will not arrive; read again when they ask, without polling.          |
+| User approves a worker on a linked machine where the project does not exist                                                 | Ask before cloning the repository or creating the project there.                                                                                                                       |
+| Merged worker's worktree remains on a linked machine                                                                        | Settle the thread there, record the worktree and branch as awaiting cleanup, and ask the user to remove them; no thread launched to do it.                                             |
 | Launched top-level thread needs a user decision before it can finish                                                        | It asks the user in its own thread; no message to the launching thread.                                                                                                                |
 | Worker under a coordinator finishes implementation and starts its reviews                                                   | No message to the coordinator; it reports when ready, or for a blocker, failure, or cross-thread matter.                                                                               |
 | Status request while a worker waits on the user's answer in its own thread                                                  | The coordinator points the user to that thread; it does not nudge the worker, relay the question, or answer it.                                                                        |
@@ -373,3 +377,12 @@ thread. The cause is an open T3 Code bug,
 <https://github.com/pingdotgg/t3code/issues/27004>. Drop the rule from
 `rules/base.md` and `orchestrate-threads` once every linked machine runs a
 version with the fix. The row was not run with an independent evaluator.
+
+The same day, the linked-machine rows were added with a probe thread that a
+coordinator launched on a linked machine running a T3 Code 0.1.19 nightly. The
+launch and its completion wake worked. A send back failed with the thread id
+alone, because thread ids belong to one environment, and failed with the
+coordinator's `environmentId` because the link in that direction had expired.
+Not exercised: a send back over a valid link, the link card opened by a worker,
+sending a held report after linking again, and cleanup on the linked machine.
+The rows were not run with an independent evaluator.

@@ -90,6 +90,12 @@ user to switch it before launching. When commits are signed, check that the
 signing key is unlocked, as `ship-feature-pr` shows, before launching work that
 will run unattended.
 
+Launch on another machine linked in T3 Code only when the user approved it for
+that work. Read [linked machines](references/linked-machines.md) for the checks,
+the brief, reports, and cleanup before such a launch, and again before you act
+on that worker, or when its completion wakes this thread, if it is no longer in
+your context.
+
 The first message is the whole brief, since the worker has no history. Include
 this thread's id as the coordinator (`currentThreadId` from `t3_thread_list`),
 the change and the user's decisions about it, the workflow and any skipped
