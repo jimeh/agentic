@@ -193,8 +193,7 @@ calling a host delegation tool or a model CLI directly. The skill selects the
 transport and carries the model, effort, and access rules; `implement-feature`
 owns how implementation work is briefed, inspected, and integrated, and how a
 user's request to route hands-on work to an engine for the session is honored.
-Inside T3 Code, load the `t3-delegation` skill before calling `delegate_task`,
-or `t3_thread_launch` when `orchestrate-threads` is not loaded.
+Inside T3 Code, load the `t3-delegation` skill before calling `delegate_task`.
 
 Delegated workers perform the task directly. Include an explicit prohibition on
 further native or CLI model delegation in each worker prompt unless the parent
@@ -206,7 +205,8 @@ result, give it your thread id and ask for one report back when the work
 finishes or blocks: the outcome, links, and anything your thread must act on. It
 asks the user questions in its own thread and sends no start, progress, or
 acknowledgement messages. Wait for that report instead of reading the thread to
-check on it.
+check on it. Inside T3 Code, never set `delegatedFrom` on `t3_thread_launch`,
+because it hides the thread from the user.
 
 ## Testing
 
