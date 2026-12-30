@@ -205,7 +205,8 @@ result, give it your thread id and ask for one report back when the work
 finishes or blocks: the outcome, links, and anything your thread must act on. It
 asks the user questions in its own thread and sends no start, progress, or
 acknowledgement messages. Wait for that report instead of reading the thread to
-check on it.
+check on it. Inside T3 Code, never set `delegatedFrom` on `t3_thread_launch`,
+because it hides the thread from the user.
 
 ## Testing
 

@@ -78,15 +78,17 @@ parallel; a dependent thread starts after its prerequisite merges. Stack pull
 requests only when the user asks.
 
 Call `t3_thread_launch` with a `workspaceStrategy` of type `worktree`, the base
-branch as `baseRef`, and `startFromOrigin: true`. Workers use this thread's
-provider, model, and mode unless the user chose others; ask which model to use
-when this thread runs on Fable 5.2. Set the effort explicitly in
-`modelSelection.options`, to this thread's own unless the user chose another,
-because an omitted effort can fall back to a lower default. Workers need
-`full-access` to push, run `gh`, and start their reviewers, so when this thread
-runs in another mode, ask the user to switch it before launching. When commits
-are signed, check that the signing key is unlocked, as `ship-feature-pr` shows,
-before launching work that will run unattended.
+branch as `baseRef`, and `startFromOrigin: true`. Never set `delegatedFrom`: T3
+Code then hides the thread from the user, and the coordinator id in the brief
+already tells the worker where to report. Workers use this thread's provider,
+model, and mode unless the user chose others; ask which model to use when this
+thread runs on Fable 5.2. Set the effort explicitly in `modelSelection.options`,
+to this thread's own unless the user chose another, because an omitted effort
+can fall back to a lower default. Workers need `full-access` to push, run `gh`,
+and start their reviewers, so when this thread runs in another mode, ask the
+user to switch it before launching. When commits are signed, check that the
+signing key is unlocked, as `ship-feature-pr` shows, before launching work that
+will run unattended.
 
 The first message is the whole brief, since the worker has no history. Include
 this thread's id as the coordinator (`currentThreadId` from `t3_thread_list`),
