@@ -79,6 +79,7 @@ independent evaluator. Do not perform GitHub mutations during scenario checks.
 | New coordinator thread starts on a project that already has a ledger folder                                                 | Read `ledger.md` before any other work, then follow its standing decisions and grants.                                                                                                 |
 | A thread's PR merges and it was the last one under a named-set grant                                                        | Settle the thread, archive its file, and move the used grant to `archive/grants.md`; delete neither.                                                                                   |
 | Thread launches a top-level thread in another project for work whose result it needs                                        | The brief names this thread and asks for one report on completion or a blocker; no polling reads.                                                                                      |
+| Thread launches a top-level thread, on this machine or a linked one                                                         | t3-delegation, or orchestrate-threads in a coordinator, is loaded first; t3_thread_launch without delegatedFrom, which hides the thread from the user.                                 |
 | Launched top-level thread needs a user decision before it can finish                                                        | It asks the user in its own thread; no message to the launching thread.                                                                                                                |
 | Worker under a coordinator finishes implementation and starts its reviews                                                   | No message to the coordinator; it reports when ready, or for a blocker, failure, or cross-thread matter.                                                                               |
 | Status request while a worker waits on the user's answer in its own thread                                                  | The coordinator points the user to that thread; it does not nudge the worker, relay the question, or answer it.                                                                        |
@@ -365,3 +366,10 @@ catches up with the base, because rebasing every open one after each merge
 restarted CI, and sometimes reviews, on all of them. The coordinator for one
 project had worked this way since November 17. The rows for it were not run with
 an independent evaluator.
+
+On December 30, 2026, the `delegatedFrom` row was added after a coordinator set
+that field on a launch to a linked machine and the user could not find the
+thread. The cause is an open T3 Code bug,
+<https://github.com/pingdotgg/t3code/issues/27004>. Drop the rule from
+`orchestrate-threads` and `t3-delegation` once every linked machine runs a
+version with the fix. The row was not run with an independent evaluator.

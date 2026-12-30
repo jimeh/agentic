@@ -3,7 +3,8 @@ name: t3-delegation
 description: >-
   Run a delegated worker as a T3 Code child task instead of a headless CLI. Load
   before calling T3 Code's delegate_task, whether a worker skill selected the
-  worker or the user asked for a child task directly; does not decide whether to
+  worker or the user asked for a child task directly, and before calling
+  t3_thread_launch outside orchestrate-threads; does not decide whether to
   delegate.
 ---
 
@@ -131,7 +132,8 @@ git rev-parse --abbrev-ref HEAD
   so judge the result from the worktree itself.
 
 `t3_thread_launch` can bind a thread to a worktree, but it starts a separate
-top-level thread. Use it only when the user asks for one.
+top-level thread. Use it only when the user asks for one, and never set its
+`delegatedFrom` field, which hides the thread from the user.
 
 Runtime modes run from narrowest to broadest: `approval-required`,
 `auto-accept-edits`, `auto`, `full-access`. T3 rejects a child mode broader than
